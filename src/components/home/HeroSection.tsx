@@ -7,7 +7,6 @@ import { siteConfig } from "@/data/site";
 import { useMotion } from "@/components/providers/MotionProvider";
 import { Hero3DScene } from "@/components/hero/Hero3DScene";
 import { MagneticButton } from "@/components/motion/MotionPrimitives";
-import { ProceduralArt } from "@/components/ui/ProceduralArt";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,13 +15,13 @@ export function HeroSection() {
   const headlineWrapRef = useRef<HTMLDivElement>(null);
   const { reducedMotion } = useMotion();
 
-  const [lagosTime, setLagosTime] = useState("--:--");
+  const [africaTime, setAfricaTime] = useState("--:--");
   const [localTime, setLocalTime] = useState("--:--");
 
   useEffect(() => {
     const update = () => {
       const now = new Date();
-      setLagosTime(
+      setAfricaTime(
         new Intl.DateTimeFormat("en-GB", {
           timeZone: "Africa/Lagos",
           hour: "2-digit",
@@ -143,14 +142,14 @@ export function HeroSection() {
             [ 01 / DIGIT STUDIO ]
           </span>
           <span className="hidden sm:inline px-2.5 py-0.5 rounded-full bg-surface border border-border text-text-muted">
-            LAGOS • UK • US
+            AFRICA • WORLDWIDE
           </span>
         </div>
 
         <div className="flex items-center gap-5">
           <span>
-            <span className="text-accent-bright font-semibold">LAGOS (WAT):</span>{" "}
-            <strong className="text-text">{lagosTime}</strong>
+            <span className="text-accent-bright font-semibold">AFRICA (WAT):</span>{" "}
+            <strong className="text-text">{africaTime}</strong>
           </span>
           <span>
             <span className="text-text-muted">YOUR TIME:</span>{" "}
@@ -191,16 +190,6 @@ export function HeroSection() {
       {/* Bottom Console: Founder Welcome + Positioning + CTAs + Scroll Cue */}
       <div className="relative z-10 max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
         <div className="lg:col-span-6 flex items-start sm:items-center gap-4">
-          <div
-            data-cursor="Say hi"
-            className="w-16 h-20 sm:w-20 sm:h-24 rounded-xl overflow-hidden border border-border shrink-0 shadow-lg"
-          >
-            <ProceduralArt
-              variant="portrait"
-              imageUrl={siteConfig.hero.founderMediaUrl}
-              title={siteConfig.founder}
-            />
-          </div>
           <div className="flex flex-col gap-2">
             {siteConfig.availability.open && (
               <div className="inline-flex items-center gap-2.5 w-fit px-3 py-1 rounded-full bg-surface/90 border border-border backdrop-blur-md">

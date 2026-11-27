@@ -81,7 +81,7 @@ export function ContactSection({ showHeader = true }: { showHeader?: boolean }) 
               Let&apos;s make contact.
             </h2>
             <p className="font-body text-base sm:text-xl text-text-secondary">
-              Reach Emmanuel directly in one tap, or send your project brief below. Initial reply guaranteed within 2 hours during Lagos hours.
+              Reach Emmanuel directly in one tap, or send your project brief below. Initial reply guaranteed within 2 hours during Africa (WAT) hours.
             </p>
           </div>
         )}
@@ -281,11 +281,10 @@ export function ContactSection({ showHeader = true }: { showHeader?: boolean }) 
                         key={opt}
                         type="button"
                         onClick={() => setBudget(opt)}
-                        className={`py-2.5 px-3 rounded-xl font-mono text-xs border transition-all cursor-pointer ${
-                          budget === opt
+                        className={`py-2.5 px-3 rounded-xl font-mono text-xs border transition-all cursor-pointer ${budget === opt
                             ? "bg-accent text-[#F5F2ED] border-accent-bright font-semibold"
                             : "bg-bg border-border text-text-secondary hover:border-accent-bright/50"
-                        }`}
+                          }`}
                       >
                         {opt}
                       </button>

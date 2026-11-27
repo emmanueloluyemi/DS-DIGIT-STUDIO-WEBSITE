@@ -11,7 +11,6 @@ interface ProceduralArtProps {
   imageUrl?: string | null;
   videoUrl?: string | null;
   className?: string;
-  variant?: "case" | "portrait";
 }
 
 const tonePalettes: Record<Tone, { bg: string; a: string; b: string; stroke: string; text: string }> = {
@@ -66,7 +65,6 @@ export function ProceduralArt({
   imageUrl,
   videoUrl,
   className = "",
-  variant = "case",
 }: ProceduralArtProps) {
   const palette = tonePalettes[tone] || tonePalettes.crimson;
 
@@ -92,43 +90,6 @@ export function ProceduralArt({
         loading="lazy"
         className={`w-full h-full object-cover ${className}`}
       />
-    );
-  }
-
-  if (variant === "portrait") {
-    return (
-      <div
-        className={`relative w-full h-full overflow-hidden flex items-end justify-center ${className}`}
-        style={{ background: "linear-gradient(160deg, #181313 0%, #0B0B0B 65%, #3B060D 100%)" }}
-      >
-        <div
-          className="absolute -top-20 -right-20 w-72 h-72 rounded-full blur-3xl opacity-55"
-          style={{ background: "radial-gradient(circle, #E63946 0%, transparent 70%)" }}
-        />
-        <svg
-          viewBox="0 0 400 480"
-          className="w-full h-full relative z-10"
-          aria-label="Stylised silhouette placeholder for Emmanuel Oluyemi portrait"
-        >
-          <defs>
-            <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#E63946" stopOpacity="0.85" />
-              <stop offset="100%" stopColor="#F5F2ED" stopOpacity="0.18" />
-            </linearGradient>
-          </defs>
-          <circle cx="200" cy="160" r="68" fill="#141212" stroke="url(#rimGrad)" strokeWidth="2.5" />
-          <path
-            d="M72 480 C72 340, 125 270, 200 270 C275 270, 328 340, 328 480 Z"
-            fill="#141212"
-            stroke="url(#rimGrad)"
-            strokeWidth="2.5"
-          />
-          <circle cx="200" cy="160" r="115" fill="none" stroke="rgba(245,242,237,0.08)" strokeDasharray="4 6" />
-        </svg>
-        <div className="absolute top-4 left-4 z-20 px-2.5 py-1 rounded bg-black/60 backdrop-blur-sm border border-white/10 font-mono text-[10px] uppercase tracking-widest text-[#F5F2ED]/80">
-          Portrait Placeholder • Replace in src/data/site.ts
-        </div>
-      </div>
     );
   }
 

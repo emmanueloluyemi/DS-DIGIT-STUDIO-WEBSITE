@@ -56,7 +56,7 @@ export default function HomePage() {
                 <ProceduralArt
                   tone="crimson"
                   title="DIGIT STUDIO"
-                  subtitle="LAGOS • UK • US"
+                  subtitle="AFRICA • WORLDWIDE"
                   imageUrl="/images/service_custom_rd_1795740589157.jpg"
                 />
               </div>
@@ -172,15 +172,13 @@ export default function HomePage() {
                       {item.question}
                     </span>
                     <Plus
-                      className={`w-5 h-5 text-accent-bright shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
-                        isOpen ? "rotate-45" : "rotate-0"
-                      }`}
+                      className={`w-5 h-5 text-accent-bright shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${isOpen ? "rotate-45" : "rotate-0"
+                        }`}
                     />
                   </button>
                   <div
-                    className={`grid transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                      isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                    }`}
+                    className={`grid transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                      }`}
                   >
                     <div className="overflow-hidden">
                       <p className="px-6 pb-6 font-body text-sm sm:text-base text-text-secondary leading-relaxed border-t border-border pt-4">

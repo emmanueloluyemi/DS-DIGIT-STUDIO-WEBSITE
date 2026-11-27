@@ -16,7 +16,7 @@ export const faqData: FaqItem[] = [
     group: "Working together",
     question: "Do you work alone or with a team?",
     answer:
-      "I personally lead and build every project at Digit Studio—so you always have direct access to me, never a junior account manager. When a project calls for specialized 3D, motion, or strategy support, I bring in vetted senior team members from our UK and US network.",
+      "I personally lead and build every project at Digit Studio—so you always have direct access to me, never a junior account manager. Every detail from strategy and design to code and launch is handled directly with you.",
   },
   {
     id: "platform",
@@ -37,14 +37,14 @@ export const faqData: FaqItem[] = [
     group: "Working together",
     question: "Can we meet in person?",
     answer:
-      "Yes. We're remote-first across Nigeria, the UK, and the US, and we hop on Google Meet or Zoom daily. For larger engagements, clients also fly me out for on-site kickoffs and creative sprints.",
+      "Yes. Based in Africa, I work remote-first with clients worldwide on WhatsApp, Google Meet, and Zoom daily. For larger engagements, clients also fly me out for on-site kickoffs and creative sprints.",
   },
   {
     id: "reply",
     group: "Working together",
     question: "How fast do you reply?",
     answer:
-      "Usually under 2 hours on WhatsApp (+234 802 863 4791) or email during Lagos (WAT) business hours, and always within 24 hours worldwide.",
+      "Usually under 2 hours on WhatsApp (+234 802 863 4791) or email during Africa (WAT) business hours, and always within 24 hours worldwide.",
   },
   {
     id: "process-revisions",

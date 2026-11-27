@@ -5,7 +5,7 @@ import { siteConfig } from "@/data/site";
 import { ContactSection } from "@/components/home/ContactSection";
 
 export default function ContactPage() {
-  const [times, setTimes] = useState({ wat: "--:--", local: "--:--", ldn: "--:--", nyc: "--:--" });
+  const [times, setTimes] = useState({ wat: "--:--", local: "--:--" });
 
   useEffect(() => {
     const update = () => {
@@ -20,8 +20,6 @@ export default function ContactPage() {
       setTimes({
         wat: fmt("Africa/Lagos"),
         local: fmt(),
-        ldn: fmt("Europe/London"),
-        nyc: fmt("America/New_York"),
       });
     };
     update();
@@ -44,23 +42,15 @@ export default function ContactPage() {
           {siteConfig.locationLine}
         </p>
 
-        {/* Live Timezones & Platform Links */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10">
+        {/* Live Timezones */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 max-w-xl gap-4 mt-10">
           <div className="p-4 rounded-2xl bg-surface border border-border font-mono text-xs">
-            <span className="text-accent-bright block uppercase">Lagos (WAT)</span>
+            <span className="text-accent-bright block uppercase">Africa (WAT)</span>
             <strong className="text-lg text-text mt-1 block">{times.wat}</strong>
           </div>
           <div className="p-4 rounded-2xl bg-surface border border-border font-mono text-xs">
             <span className="text-text-muted block uppercase">Your Local</span>
             <strong className="text-lg text-text mt-1 block">{times.local}</strong>
-          </div>
-          <div className="p-4 rounded-2xl bg-surface border border-border font-mono text-xs">
-            <span className="text-text-muted block uppercase">London (UK)</span>
-            <strong className="text-lg text-text mt-1 block">{times.ldn}</strong>
-          </div>
-          <div className="p-4 rounded-2xl bg-surface border border-border font-mono text-xs">
-            <span className="text-text-muted block uppercase">New York (US)</span>
-            <strong className="text-lg text-text mt-1 block">{times.nyc}</strong>
           </div>
         </div>
       </section>

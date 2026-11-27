@@ -5,16 +5,23 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { siteConfig } from "@/data/site";
 import { useMotion } from "@/components/providers/MotionProvider";
+import { useTheme } from "@/components/providers/ThemeProvider";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const WATERMARK_LETTERS = "DIGIT STUDIO".split("");
+
 export function Footer() {
   const { reducedMotion, toggleReducedMotion, navigateWithWipe } = useMotion();
+  const { theme } = useTheme();
   const watermarkRef = useRef<HTMLDivElement>(null);
+  const letterRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const [year, setYear] = useState(2025);
+  const [isTouch, setIsTouch] = useState(false);
 
   useEffect(() => {
     setYear(new Date().getFullYear());
+    setIsTouch(!window.matchMedia("(pointer: fine)").matches);
   }, []);
 
   useEffect(() => {
@@ -164,7 +171,7 @@ export function Footer() {
               Have something in mind? Message Emmanuel directly.
             </p>
             <p className="font-body text-sm text-text-secondary mt-1">
-              No account managers. Reply under 2 hours during Lagos hours.
+              No account managers. Reply under 2 hours during Africa (WAT) hours.
             </p>
           </div>
           <a
@@ -197,13 +204,54 @@ export function Footer() {
       </div>
 
       {/* Giant Cropped DIGIT STUDIO Watermark */}
-      <div className="w-full overflow-hidden select-none pointer-events-none pt-4">
+      <div
+        className="w-full overflow-hidden select-none pt-6 px-4"
+        onMouseMove={(e) => {
+          if (reducedMotion || isTouch) return;
+          const crimson = theme === "dark" ? "#E63946" : "#8B0D1A";
+          letterRefs.current.forEach((span) => {
+            if (!span) return;
+            const rect = span.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+            const radius = 220;
+            if (dist < radius) {
+              const strength = 1 - dist / radius;
+              span.style.color = crimson;
+              span.style.opacity = String(0.55 + strength * 0.45);
+            } else {
+              span.style.color = "var(--watermark)";
+              span.style.opacity = "1";
+            }
+          });
+        }}
+        onMouseLeave={() => {
+          letterRefs.current.forEach((span) => {
+            if (!span) return;
+            span.style.color = "var(--watermark)";
+            span.style.opacity = "1";
+          });
+        }}
+      >
         <div
           ref={watermarkRef}
-          className="font-display font-extrabold uppercase text-[14vw] leading-[0.82] tracking-tighter text-center whitespace-nowrap -mb-[2vw]"
+          className={`font-display font-extrabold uppercase text-[12.4vw] leading-[0.9] tracking-tighter text-center whitespace-nowrap -mb-[1.8vw] ${
+            isTouch && !reducedMotion ? "wordmark-touch-shimmer" : ""
+          }`}
           style={{ color: "var(--watermark)" }}
         >
-          DIGIT STUDIO
+          {WATERMARK_LETTERS.map((char, idx) => (
+            <span
+              key={idx}
+              ref={(el) => {
+                letterRefs.current[idx] = el;
+              }}
+              className="inline-block transition-[color,opacity] duration-300 ease-out"
+            >
+              {char === " " ? "\u00A0" : char}
+            </span>
+          ))}
         </div>
       </div>
     </footer>

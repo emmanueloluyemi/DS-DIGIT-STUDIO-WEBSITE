@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
@@ -32,6 +32,11 @@ const jetbrains = JetBrains_Mono({
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://digit-studio-three.vercel.app";
 
+export const viewport: Viewport = {
+  themeColor: "#F5F2ED",
+  colorScheme: "light",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -62,11 +67,14 @@ const noFlashThemeScript = `
 (function() {
   try {
     var saved = localStorage.getItem('digit-theme');
-    var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-    if (theme === 'dark') document.documentElement.classList.add('dark');
-    else document.documentElement.classList.remove('dark');
+    var theme = saved === 'dark' ? 'dark' : 'light';
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    document.documentElement.style.colorScheme = theme;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B0B0B' : '#F5F2ED');
   } catch (e) {
-    document.documentElement.classList.add('dark');
+    document.documentElement.classList.remove('dark');
+    document.documentElement.style.colorScheme = 'light';
   }
 })();
 `;
@@ -86,6 +94,7 @@ export default function RootLayout({
       name: siteConfig.founder,
     },
     description: siteConfig.positioning,
+    areaServed: "Worldwide",
     email: siteConfig.contact.email,
     telephone: siteConfig.contact.whatsappNumber,
     sameAs: [
@@ -98,7 +107,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${bricolage.variable} ${manrope.variable} ${jetbrains.variable}`}
+      className={`${bricolage.variable} ${manrope.variable} ${jetbrains.variable}`}
       suppressHydrationWarning
     >
       <head>

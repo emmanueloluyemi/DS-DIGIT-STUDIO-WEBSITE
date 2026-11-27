@@ -23,7 +23,7 @@ See `.env.example`:
 ## Editing Content
 
 All copy, projects, services, stats, tools, and FAQs live in typed data files under `src/data/`:
-- `src/data/site.ts` — Founder info, availability badge toggle, WhatsApp/email/social links, portrait & hero video slots, UK/US team cards.
+- `src/data/site.ts` — Founder info, availability badge toggle, WhatsApp/email/social links, and hero video slot.
 - `src/data/projects.ts` — Case studies (`posterImage`, `video`, `tone`, `isConcept`, `isNda`).
 - `src/data/services.ts` — The 6 core services and their dedicated detail pages.
 - `src/data/process.ts` — The 6 project steps.

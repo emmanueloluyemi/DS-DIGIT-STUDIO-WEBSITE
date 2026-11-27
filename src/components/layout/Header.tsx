@@ -26,17 +26,17 @@ export function Header() {
   const [isHidden, setIsHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [talkOpen, setTalkOpen] = useState(false);
-  const [lagosTime, setLagosTime] = useState("--:--");
+  const [africaTime, setAfricaTime] = useState("--:--");
   const [localTime, setLocalTime] = useState("--:--");
 
   const lastScrollY = useRef(0);
   const talkRef = useRef<HTMLDivElement>(null);
 
-  // Live Lagos (WAT) & local clock
+  // Live Africa (WAT) & local clock
   useEffect(() => {
     const tick = () => {
       const now = new Date();
-      setLagosTime(
+      setAfricaTime(
         new Intl.DateTimeFormat("en-GB", {
           timeZone: "Africa/Lagos",
           hour: "2-digit",
@@ -348,7 +348,7 @@ export function Header() {
             <div>
               <span className="text-text-muted uppercase tracking-widest">Local Clocks</span>
               <div className="mt-1 flex gap-6 text-text">
-                <span>LAGOS (WAT): {lagosTime}</span>
+                <span>AFRICA (WAT): {africaTime}</span>
                 <span>YOURS: {localTime}</span>
               </div>
             </div>

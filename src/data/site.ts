@@ -9,7 +9,7 @@ export const siteConfig = {
   tagline:
     "Creative thinking, digital craft and visual storytelling for ambitious brands.",
   locationLine:
-    "Based in Nigeria, working worldwide. Remote-first; some clients fly Emmanuel out for projects. Team members in the UK and the US.",
+    "Based in Africa, working with clients worldwide.",
   availability: {
     open: true, // Switch to false to hide the pulsing availability badge
     label: "Open to project enquiries",
@@ -29,36 +29,7 @@ export const siteConfig = {
   hero: {
     lines: ["Built to", "win", "clients", "that stay."],
     welcomeLine: "Hi, I'm Emmanuel. Tell me what you want to build.",
-    // PLACEHOLDER: Set to "/media/emmanuel.mp4" or "/images/emmanuel.jpg" when supplied
-    founderMediaUrl: null as string | null,
     // PLACEHOLDER: Set to "/media/hero-reel.mp4" if replacing the procedural 3D emblem
     heroVideoUrl: null as string | null,
   },
-  team: [
-    {
-      id: "emmanuel",
-      name: "Emmanuel Oluyemi",
-      role: "Founder, Creative Direction & Lead Engineering",
-      location: "Lagos, Nigeria (WAT)",
-      note: "Leads every project directly from first call to final deployment.",
-      // PLACEHOLDER: Supply real portrait path
-      portraitUrl: null as string | null,
-    },
-    {
-      id: "uk-partner",
-      name: "UK Creative Partner",
-      role: "3D, WebGL & Motion Direction",
-      location: "London, UK (GMT)",
-      note: "Collaborates on spatial web experiences and brand motion systems.",
-      portraitUrl: null as string | null,
-    },
-    {
-      id: "us-partner",
-      name: "US Strategy & Editorial Partner",
-      role: "Brand Voice, Copy & Growth",
-      location: "New York, US (EST)",
-      note: "Supports international launches, messaging, and campaign execution.",
-      portraitUrl: null as string | null,
-    },
-  ],
 } as const;

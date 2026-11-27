@@ -243,7 +243,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
           id="cursor-spotlight"
           ref={spotlightRef}
           aria-hidden="true"
-          className="fixed top-0 left-0 w-[520px] h-[520px] rounded-full pointer-events-none z-[2] opacity-40 dark:opacity-55 blur-[90px]"
+          className="fixed top-0 left-0 w-[520px] h-[520px] rounded-full pointer-events-none z-[2] opacity-40 dark:opacity-25 blur-[90px]"
           style={{
             background: "radial-gradient(circle, rgba(230, 57, 70, 0.22) 0%, rgba(139, 13, 26, 0.08) 45%, transparent 70%)",
           }}
