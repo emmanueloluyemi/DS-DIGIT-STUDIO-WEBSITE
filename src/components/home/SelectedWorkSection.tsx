@@ -106,8 +106,11 @@ export function SelectedWorkSection() {
               03 / Selected Work
             </span>
             <h2 className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-text mt-2">
-              Colour-Flood Showcases
+              Work that speaks for itself.
             </h2>
+            <p className="font-body text-sm sm:text-base text-text-secondary mt-3 max-w-xl leading-relaxed">
+              A selection of creative and digital work shaped by ideas, thoughtful execution and attention to detail.
+            </p>
           </div>
           <a
             href="/work"

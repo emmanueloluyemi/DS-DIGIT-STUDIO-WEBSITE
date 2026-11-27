@@ -78,10 +78,10 @@ export function ContactSection({ showHeader = true }: { showHeader?: boolean }) 
               08 / Start Your Project
             </span>
             <h2 className="font-display font-extrabold text-5xl sm:text-7xl tracking-tight text-text leading-[0.95]">
-              Let&apos;s make contact.
+              Let&apos;s turn your next idea into something meaningful.
             </h2>
             <p className="font-body text-base sm:text-xl text-text-secondary">
-              Reach Emmanuel directly in one tap, or send your project brief below. Initial reply guaranteed within 2 hours during Africa (WAT) hours.
+              Have a project in mind? Tell us what you are building, what you need and where you want to go. Let&apos;s explore how we can make it happen.
             </p>
           </div>
         )}

@@ -6,6 +6,7 @@ import { HeroSection } from "@/components/home/HeroSection";
 import { ServicesAccordion } from "@/components/home/ServicesAccordion";
 import { SelectedWorkSection } from "@/components/home/SelectedWorkSection";
 import { FounderSection } from "@/components/home/FounderSection";
+import { ClientReviews } from "@/components/home/ClientReviews";
 import { ToolsMarquee } from "@/components/home/ToolsMarquee";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import { ContactSection } from "@/components/home/ContactSection";
@@ -43,14 +44,17 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-8">
               <WordScrubReveal
-                text="An independent creative and digital studio bridging high-precision engineering with cinematic visual storytelling for ambitious brands."
+                text="Creativity with a purpose. Technology with direction."
                 className="font-display font-bold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-text leading-[1.08]"
               />
             </div>
 
             <div className="lg:col-span-4 flex flex-col gap-6">
               <p className="font-body text-base sm:text-lg text-text-secondary leading-relaxed">
-                We craft brand identities, high-speed websites, AI-directed video, and digital campaigns that turn attention into lasting clients.
+                We bring together design, technology and creative thinking to help businesses communicate better, build stronger brands and create meaningful digital experiences.
+              </p>
+              <p className="font-body text-sm text-text-secondary leading-relaxed">
+                From the first idea to the final execution, our focus is on creating work that looks intentional, functions effectively and makes a difference.
               </p>
               <div className="h-44 rounded-2xl overflow-hidden border border-border">
                 <ProceduralArt
@@ -71,7 +75,10 @@ export default function HomePage() {
       {/* 4. 03 Selected Work (Full-Screen Colour-Flood Cases) */}
       <SelectedWorkSection />
 
-      {/* 5. 04 Founder (HUMANS-style) */}
+      {/* 5. Client Reviews */}
+      <ClientReviews />
+
+      {/* 6. 04 Founder (HUMANS-style) */}
       <FounderSection />
 
       {/* 6. 05 Stats (4 Count-Up Proof Cards) */}

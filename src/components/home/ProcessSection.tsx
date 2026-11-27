@@ -68,7 +68,7 @@ export function ProcessSection() {
               06 / How Projects Move
             </span>
             <h2 className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-text mt-2">
-              Six Clear Steps
+              A clear process. Thoughtful execution.
             </h2>
           </div>
           <a

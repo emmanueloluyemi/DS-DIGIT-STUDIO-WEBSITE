@@ -26,9 +26,9 @@ const valuePoints = [
 ];
 
 const storyParagraphs = [
-  "I build brands and websites for one reason: I want to see your business succeed. Not just look good, but win clients, build trust and grow.",
-  "Every project starts with a real conversation, usually on WhatsApp, where I learn your business, your customers and what success looks like for you. Then I take care of the details most people skip: the spacing, the speed, the wording and the small touches that make a brand feel trustworthy.",
-  "I stay close from the first idea to launch day and after it. You always know where your project stands, you can reach me directly, and I don't stop until you are genuinely happy with the result.",
+  "DIGIT STUDIO is a founder-led creative and digital studio built around the intersection of design, technology and creative problem-solving.",
+  "Founded by Emmanuel Oluyemi, the studio brings together interests in digital design, website development and emerging creative technologies to create meaningful solutions for businesses.",
+  "Our approach is centred on curiosity, continuous learning, thoughtful execution and a commitment to creating work with purpose.",
   "Based in Africa, working with clients worldwide.",
 ];
 
@@ -101,7 +101,7 @@ export function FounderSection() {
           {/* Left Column: Role, Name, Pull Quote */}
           <div className="lg:col-span-5 flex flex-col gap-4">
             <span className="font-mono text-xs uppercase tracking-widest text-text-muted">
-              FOUNDER &amp; CREATIVE TECHNOLOGIST
+              Driven by curiosity. Built through creativity.
             </span>
             <h2 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-text">
               {siteConfig.founder}

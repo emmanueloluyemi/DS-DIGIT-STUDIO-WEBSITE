@@ -6,8 +6,7 @@ export const siteConfig = {
   role: "Founder & Creative Technologist",
   positioning:
     "An independent creative and digital studio. Branding, development, AI video and digital experiences for ambitious brands.",
-  tagline:
-    "Creative thinking, digital craft and visual storytelling for ambitious brands.",
+  tagline: "Ideas into impact.",
   locationLine:
     "Based in Africa, working with clients worldwide.",
   availability: {

@@ -12,53 +12,60 @@ export interface FaqItem {
 
 export const faqData: FaqItem[] = [
   {
-    id: "team",
+    id: "services",
     group: "Working together",
-    question: "Do you work alone or with a team?",
+    question: "What services does DIGIT STUDIO offer?",
     answer:
-      "I personally lead and build every project at Digit Studio—so you always have direct access to me, never a junior account manager. Every detail from strategy and design to code and launch is handled directly with you.",
+      "We offer branding and graphic design, website design and development, AI video production, digital marketing and social media solutions.",
+  },
+  {
+    id: "who-we-work-with",
+    group: "Working together",
+    question: "Who do you work with?",
+    answer:
+      "We work with small businesses, growing brands, entrepreneurs and established companies looking for thoughtful creative and digital solutions.",
+  },
+  {
+    id: "custom-website",
+    group: "Platforms",
+    question: "Can I request a custom website?",
+    answer:
+      "Yes. We work on custom website projects, including design, development and other agreed technical requirements.",
+  },
+  {
+    id: "ai-video",
+    group: "Working together",
+    question: "Do you create AI product advertisements?",
+    answer:
+      "Yes. We produce AI-assisted product videos, promotional content and other creative video solutions.",
+  },
+  {
+    id: "start-project",
+    group: "Process",
+    question: "How do I start a project?",
+    answer:
+      "You can contact us through the project enquiry form or our existing contact channels. We will review your requirements and discuss the next steps.",
+  },
+  {
+    id: "remote",
+    group: "Working together",
+    question: "Can I work with DIGIT STUDIO remotely?",
+    answer:
+      "Yes. We are based in Africa and work with clients internationally.",
   },
   {
     id: "platform",
     group: "Platforms",
     question: "Which platform is best for my website?",
     answer:
-      "It depends on how your team works. If you want maximum speed, custom interactions, and full control, I build in Next.js and React. If your team prefers visual editing without touching code, Webflow, WordPress, Wix, or Squarespace are great options—we choose based on your workflow, not agency habit.",
+      "It depends on how your team works. If you want maximum speed, custom interactions and full control, we build in Next.js and React. If your team prefers visual editing without touching code, Webflow, WordPress, Wix or Squarespace are great options — we choose based on your workflow, not habit.",
   },
   {
     id: "cost",
     group: "Pricing and timelines",
     question: "How much does a website cost?",
     answer:
-      "Every project is scoped with a clear, fixed price based on deliverables and timeline. Focused landing pages and brand sprints typically start from $500–$1,000, full multi-page websites range from $1,000–$5,000, and custom ecosystems are $5,000+. Message me with your goals and I'll send a clear breakdown within 24 hours.",
-  },
-  {
-    id: "meet",
-    group: "Working together",
-    question: "Can we meet in person?",
-    answer:
-      "Yes. Based in Africa, I work remote-first with clients worldwide on WhatsApp, Google Meet, and Zoom daily. For larger engagements, clients also fly me out for on-site kickoffs and creative sprints.",
-  },
-  {
-    id: "reply",
-    group: "Working together",
-    question: "How fast do you reply?",
-    answer:
-      "Usually under 2 hours on WhatsApp (+234 802 863 4791) or email during Africa (WAT) business hours, and always within 24 hours worldwide.",
-  },
-  {
-    id: "process-revisions",
-    group: "Process",
-    question: "How do revisions and milestones work?",
-    answer:
-      "Projects move through six clear stages—Discover, Plan, Design, Build, Launch, Support—with live staging links and async Loom walkthroughs. Every milestone includes structured revision rounds so nothing feels rushed or vague.",
-  },
-  {
-    id: "nda",
-    group: "Process",
-    question: "Can you work under an NDA?",
-    answer:
-      "Yes, routinely. Confidential client work stays strictly private, and we never publish NDA work without explicit permission.",
+      "Every project is scoped with a clear, fixed price based on deliverables and timeline. Focused landing pages typically start from $500–$1,000, full multi-page websites range from $1,000–$5,000, and custom ecosystems are $5,000+. Message us with your goals and we will send a clear breakdown within 24 hours.",
   },
   {
     id: "post-launch",
