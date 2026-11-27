@@ -11,18 +11,9 @@ import { MagneticButton, WordScrubReveal } from "@/components/motion/MotionPrimi
 gsap.registerPlugin(ScrollTrigger);
 
 const valuePoints = [
-  {
-    number: "01",
-    label: "Direct access, no gatekeepers",
-  },
-  {
-    number: "02",
-    label: "Details that matter",
-  },
-  {
-    number: "03",
-    label: "Your success comes first",
-  },
+  { number: "01", label: "Direct access, no gatekeepers" },
+  { number: "02", label: "Details that matter" },
+  { number: "03", label: "Your success comes first" },
 ];
 
 const storyParagraphs = [
@@ -67,7 +58,7 @@ export function FounderSection() {
       ref={sectionRef}
       className="relative w-full py-28 lg:py-40 px-5 sm:px-8 lg:px-14 bg-bg border-b border-border overflow-hidden"
     >
-      {/* Large soft crimson glow behind the editorial layout (subtle in both light and dark modes) */}
+      {/* Large soft crimson glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 right-[-10%] w-[620px] h-[620px] rounded-full blur-[110px] opacity-25 dark:opacity-12"
@@ -96,15 +87,15 @@ export function FounderSection() {
           </a>
         </div>
 
-        {/* Wide Editorial Layout (No Image) */}
+        {/* Wide Editorial Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          {/* Left Column: Role, Name, Pull Quote */}
+          {/* Left Column: Headline + Pull Quote */}
           <div className="lg:col-span-5 flex flex-col gap-4">
             <span className="font-mono text-xs uppercase tracking-widest text-text-muted">
-              Driven by curiosity. Built through creativity.
+              FOUNDER &amp; CREATIVE TECHNOLOGIST
             </span>
             <h2 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-text">
-              {siteConfig.founder}
+              A studio built around ideas and possibilities.
             </h2>
             <div className="pt-4 border-t border-border mt-2">
               <WordScrubReveal
@@ -114,7 +105,7 @@ export function FounderSection() {
             </div>
           </div>
 
-          {/* Right Column: First-Person Story */}
+          {/* Right Column: Founder Description */}
           <div className="lg:col-span-7 flex flex-col gap-6">
             {storyParagraphs.map((paragraph, idx) => (
               <WordScrubReveal
@@ -132,7 +123,7 @@ export function FounderSection() {
           </div>
         </div>
 
-        {/* Three Short Value Points in a Row */}
+        {/* Three Value Points */}
         <div className="founder-values-row grid grid-cols-1 md:grid-cols-3 gap-6 pt-8 border-t border-border">
           {valuePoints.map((point) => (
             <div
@@ -149,7 +140,7 @@ export function FounderSection() {
           ))}
         </div>
 
-        {/* Direct Contact Buttons */}
+        {/* Contact Buttons */}
         <div className="flex flex-wrap items-center gap-4">
           <MagneticButton
             href={siteConfig.contact.whatsappUrl}

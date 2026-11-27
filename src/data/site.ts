@@ -5,7 +5,7 @@ export const siteConfig = {
   founder: "Emmanuel Oluyemi",
   role: "Founder & Creative Technologist",
   positioning:
-    "An independent creative and digital studio. Branding, development, AI video and digital experiences for ambitious brands.",
+    "We are DIGIT STUDIO — an independent creative and digital studio helping businesses build distinctive brands, powerful websites and compelling visual experiences. Through thoughtful design, technology and creative production, we transform ideas into solutions that move businesses forward.",
   tagline: "Ideas into impact.",
   locationLine:
     "Based in Africa, working with clients worldwide.",
@@ -26,8 +26,9 @@ export const siteConfig = {
     instagramUrl: null as string | null,
   },
   hero: {
-    lines: ["Built to", "win", "clients", "that stay."],
-    welcomeLine: "Hi, I'm Emmanuel. Tell me what you want to build.",
+    lines: ["Ideas", "into", "impact.", ""],
+    subline: "We turn creative thinking into meaningful digital experiences.",
+    welcomeLine: "INDEPENDENT CREATIVE & DIGITAL STUDIO",
     // PLACEHOLDER: Set to "/media/hero-reel.mp4" if replacing the procedural 3D emblem
     heroVideoUrl: null as string | null,
   },

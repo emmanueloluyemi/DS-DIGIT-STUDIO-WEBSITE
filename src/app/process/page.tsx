@@ -5,7 +5,7 @@ import { ContactSection } from "@/components/home/ContactSection";
 export const metadata = {
   title: "Process",
   description:
-    "How projects move at Digit Studio: Discover, Plan, Design, Build, Launch, and Support.",
+    "How projects move at Digit Studio: Discovery, Strategy & Direction, Design & Development, Review & Refinement, and Delivery.",
 };
 
 export default function ProcessPage() {
@@ -17,7 +17,7 @@ export default function ProcessPage() {
         </span>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mt-4">
           <h1 className="lg:col-span-8 font-display font-extrabold uppercase tracking-tighter leading-[0.9] text-5xl sm:text-7xl lg:text-8xl text-text">
-            Six Clear Steps
+            A clear process. Thoughtful execution.
           </h1>
           <p className="lg:col-span-4 font-body text-base sm:text-lg text-text-secondary">
             Every project follows a milestone-gated rhythm with live staging links and direct access to Emmanuel.

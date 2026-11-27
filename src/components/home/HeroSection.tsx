@@ -179,15 +179,21 @@ export function HeroSection() {
               {siteConfig.hero.lines[2]}
             </span>
           </span>
-          <span className="block overflow-hidden">
-            <span className="hero-line-inner block text-text">
-              {siteConfig.hero.lines[3]}
+          {siteConfig.hero.lines[3] && (
+            <span className="block overflow-hidden">
+              <span className="hero-line-inner block text-text">
+                {siteConfig.hero.lines[3]}
+              </span>
             </span>
-          </span>
+          )}
         </h1>
+        {/* Supporting subline */}
+        <p className="mt-4 font-body text-base sm:text-xl text-text-secondary max-w-2xl leading-relaxed">
+          {siteConfig.hero.subline}
+        </p>
       </div>
 
-      {/* Bottom Console: Founder Welcome + Positioning + CTAs + Scroll Cue */}
+      {/* Bottom Console: Brand Label + Description + CTAs */}
       <div className="relative z-10 max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
         <div className="lg:col-span-6 flex items-start sm:items-center gap-4">
           <div className="flex flex-col gap-2">
@@ -205,8 +211,8 @@ export function HeroSection() {
                 </span>
               </div>
             )}
-            <p className="font-display text-lg sm:text-xl font-bold text-text leading-snug">
-              “{siteConfig.hero.welcomeLine}”
+            <p className="font-mono text-xs sm:text-sm font-bold text-accent-bright uppercase tracking-[0.18em] leading-snug">
+              {siteConfig.hero.welcomeLine}
             </p>
             <p className="font-body text-sm text-text-secondary max-w-md leading-relaxed">
               {siteConfig.positioning}
@@ -216,15 +222,10 @@ export function HeroSection() {
 
         <div className="lg:col-span-6 flex flex-wrap items-center justify-start lg:justify-end gap-4">
           <MagneticButton href="/contact" variant="primary">
-            Start your project
+            Start a project
           </MagneticButton>
-          <MagneticButton
-            href={`${siteConfig.contact.whatsappUrl}?text=${encodeURIComponent(
-              "Hi Emmanuel, I'd like to book a 30-minute call."
-            )}`}
-            variant="secondary"
-          >
-            Book a 30-minute call
+          <MagneticButton href="/work" variant="secondary">
+            Explore our work
           </MagneticButton>
 
           {/* Animated Scroll Line Cue */}
