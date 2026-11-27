@@ -72,7 +72,7 @@ export function FounderSection() {
         {/* Top Row: Section Label & Read Full Story */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <span className="font-mono text-xs text-accent-bright uppercase tracking-[0.14em]">
-            04 / FOUNDER &amp; HUMANS
+            04 / THE FOUNDER
           </span>
           <a
             href="/about"
@@ -111,13 +111,12 @@ export function FounderSection() {
               <WordScrubReveal
                 key={idx}
                 text={paragraph}
-                className={`font-body leading-relaxed ${
-                  idx === 0
-                    ? "text-xl sm:text-2xl font-medium text-text"
-                    : idx === storyParagraphs.length - 1
-                      ? "text-base sm:text-lg font-mono text-accent-bright pt-2"
-                      : "text-base sm:text-lg text-text-secondary"
-                }`}
+                className={`font-body leading-relaxed ${idx === 0
+                  ? "text-xl sm:text-2xl font-medium text-text"
+                  : idx === storyParagraphs.length - 1
+                    ? "text-base sm:text-lg font-mono text-accent-bright pt-2"
+                    : "text-base sm:text-lg text-text-secondary"
+                  }`}
               />
             ))}
           </div>

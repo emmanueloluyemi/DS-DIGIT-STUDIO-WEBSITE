@@ -65,10 +65,10 @@ export function ProcessSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <span className="font-mono text-xs text-accent-bright uppercase tracking-[0.14em]">
-              06 / How Projects Move
+              07 / OUR APPROACH
             </span>
             <h2 className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-text mt-2">
-              A clear process. Thoughtful execution.
+              From Brief to Launch
             </h2>
           </div>
           <a

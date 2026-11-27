@@ -102,13 +102,13 @@ export function Footer() {
 
           <div className="md:col-span-3 flex flex-col gap-2.5 font-mono text-xs text-text-secondary">
             <span className="text-text-muted uppercase tracking-widest mb-1">Navigation</span>
-            {navLink("/", "Home")}
-            {navLink("/work", "Work")}
-            {navLink("/services", "Services")}
-            {navLink("/process", "Process")}
+            {navLink("/", "Studio")}
+            {navLink("/work", "Selected Work")}
+            {navLink("/services", "Capabilities")}
+            {navLink("/process", "Our Approach")}
             {navLink("/about", "About")}
             {navLink("/faq", "FAQ")}
-            {navLink("/contact", "Contact")}
+            {navLink("/contact", "Start a Project")}
           </div>
 
           <div className="md:col-span-4 flex flex-col gap-2.5 font-mono text-xs text-text-secondary">

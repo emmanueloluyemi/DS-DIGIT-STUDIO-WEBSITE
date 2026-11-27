@@ -74,10 +74,10 @@ export function ServicesAccordion() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="flex flex-col gap-2">
             <span className="font-mono text-xs text-accent-bright uppercase tracking-[0.14em]">
-              02 / Creative &amp; Digital Index
+              02 / OUR CAPABILITIES
             </span>
             <h2 className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-text">
-              Services
+              What We Do
             </h2>
           </div>
           <a

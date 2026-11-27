@@ -75,7 +75,7 @@ export function ContactSection({ showHeader = true }: { showHeader?: boolean }) 
         {showHeader && (
           <div className="flex flex-col gap-4 max-w-3xl">
             <span className="font-mono text-xs text-accent-bright uppercase tracking-[0.14em]">
-              08 / Start Your Project
+              09 / LET&apos;S BUILD SOMETHING
             </span>
             <h2 className="font-display font-extrabold text-5xl sm:text-7xl tracking-tight text-text leading-[0.95]">
               Let&apos;s turn your next idea into something meaningful.

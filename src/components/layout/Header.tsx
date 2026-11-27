@@ -8,13 +8,13 @@ import { useTheme } from "@/components/providers/ThemeProvider";
 import { useMotion } from "@/components/providers/MotionProvider";
 
 const navItems = [
-  { label: "Home", href: "/" },
-  { label: "Work", href: "/work" },
-  { label: "Services", href: "/services" },
-  { label: "Process", href: "/process" },
+  { label: "Studio", href: "/" },
+  { label: "Selected Work", href: "/work" },
+  { label: "Capabilities", href: "/services" },
+  { label: "Our Approach", href: "/process" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
-  { label: "Contact", href: "/contact" },
+  { label: "Start a Project", href: "/contact" },
 ];
 
 export function Header() {

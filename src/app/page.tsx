@@ -36,7 +36,7 @@ export default function HomePage() {
         <div className="max-w-[1440px] mx-auto flex flex-col gap-12">
           <div className="flex flex-col gap-4">
             <span className="font-mono text-xs text-accent-bright uppercase tracking-[0.14em]">
-              WHO WE ARE
+              THE STUDIO
             </span>
             <ScrollDivider />
           </div>
@@ -85,7 +85,7 @@ export default function HomePage() {
       <section className="relative w-full py-24 lg:py-32 px-5 sm:px-8 lg:px-14 bg-surface border-b border-border">
         <div className="max-w-[1440px] mx-auto flex flex-col gap-12">
           <span className="font-mono text-xs text-accent-bright uppercase tracking-[0.14em]">
-            05 / Proof &amp; Numbers
+            05 / THE STUDIO IN NUMBERS
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {statsData.map((stat) => (
@@ -120,12 +120,12 @@ export default function HomePage() {
       <section className="relative w-full py-28 lg:py-36 px-5 sm:px-8 lg:px-14 overflow-hidden bg-[#F5F2ED] text-[#0B0B0B] dark:bg-[#F5F2ED] dark:text-[#0B0B0B] [html:not(.dark)_&]:bg-[#0B0B0B] [html:not(.dark)_&]:text-[#F5F2ED]">
         <div className="max-w-[1440px] mx-auto text-center flex flex-col items-center gap-6">
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#8B0D1A] dark:text-[#8B0D1A] [html:not(.dark)_&]:text-[#E63946] font-bold">
-            [ DIGITAL CRAFT ]
+            06 / CREATIVE TECHNOLOGY
           </span>
           <h2 className="font-display font-extrabold uppercase tracking-tight leading-[0.92] text-[10vw] sm:text-[7.5vw] lg:text-[6.5vw]">
-            CRAFT IN MOTION
+            Beyond the Static
             <br />
-            MOTION THAT FEELS ALIVE
+            Design That Moves
           </h2>
           <p className="font-body text-base sm:text-xl opacity-80 max-w-2xl leading-relaxed">
             Nothing is static. Every surface, transition, and line of type responds to human presence while staying fast and effortless to read.
@@ -142,10 +142,10 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <span className="font-mono text-xs text-accent-bright uppercase tracking-[0.14em]">
-                07 / FAQ
+                08 / QUESTIONS &amp; ANSWERS
               </span>
               <h2 className="font-display font-extrabold text-4xl sm:text-5xl tracking-tight text-text mt-2">
-                Straight Answers
+                Everything You Need to Know
               </h2>
             </div>
             <a
