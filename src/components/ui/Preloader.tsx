@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import gsap from "gsap";
 import { useMotion } from "@/components/providers/MotionProvider";
+import { siteConfig } from "@/data/site";
 
 export function Preloader() {
   const [visible, setVisible] = useState(false);
@@ -68,8 +69,15 @@ export function Preloader() {
       <div className="preloader-panel-bottom flex-1 bg-bg" />
 
       <div className="preloader-center fixed inset-0 flex flex-col items-center justify-center gap-6 px-6 pointer-events-none">
-        <div className="preloader-wordmark flex items-center gap-3">
-          <span className="w-3 h-3 rounded-full bg-accent-bright shadow-[0_0_16px_#E63946]" />
+        <div className="preloader-wordmark flex items-center gap-4">
+          <span className="flex h-11 w-14 sm:h-12 sm:w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#faf8f5] p-1.5 ring-1 ring-border shadow-[0_0_24px_rgba(230,57,70,0.45)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={siteConfig.logoUrl}
+              alt="Digit Studio DS logo"
+              className="h-full w-full object-contain"
+            />
+          </span>
           <span className="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-text uppercase">
             DIGIT STUDIO
           </span>

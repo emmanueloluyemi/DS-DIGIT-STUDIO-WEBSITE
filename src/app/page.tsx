@@ -53,7 +53,12 @@ export default function HomePage() {
                 We craft brand identities, high-speed websites, AI-directed video, and digital campaigns that turn attention into lasting clients.
               </p>
               <div className="h-44 rounded-2xl overflow-hidden border border-border">
-                <ProceduralArt tone="crimson" title="DIGIT STUDIO" subtitle="LAGOS • UK • US" />
+                <ProceduralArt
+                  tone="crimson"
+                  title="DIGIT STUDIO"
+                  subtitle="LAGOS • UK • US"
+                  imageUrl="/images/service_custom_rd_1795740589157.jpg"
+                />
               </div>
             </div>
           </div>

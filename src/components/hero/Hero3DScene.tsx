@@ -5,115 +5,258 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import { useMotion } from "@/components/providers/MotionProvider";
+import { siteConfig } from "@/data/site";
 
 interface PointerRef {
   x: number;
   y: number;
 }
 
+interface BuiltLogo {
+  frontTexture: THREE.CanvasTexture;
+  depthTexture: THREE.CanvasTexture;
+  glowTexture: THREE.CanvasTexture;
+  aspect: number;
+}
+
+function buildLogoTextures(img: HTMLImageElement, isLight: boolean): BuiltLogo | null {
+  const isDark = !isLight;
+  const width = 1024;
+  const height = Math.max(256, Math.round((img.naturalHeight / img.naturalWidth) * width));
+
+  const sourceCanvas = document.createElement("canvas");
+  sourceCanvas.width = width;
+  sourceCanvas.height = height;
+  const srcCtx = sourceCanvas.getContext("2d");
+  if (!srcCtx) return null;
+
+  srcCtx.drawImage(img, 0, 0, width, height);
+  const srcData = srcCtx.getImageData(0, 0, width, height);
+  const pixels = srcData.data;
+
+  // Sample background color from top-left corner to key out cleanly
+  const bgR = pixels[0];
+  const bgG = pixels[1];
+  const bgB = pixels[2];
+
+  const frontCanvas = document.createElement("canvas");
+  frontCanvas.width = width;
+  frontCanvas.height = height;
+  const frontCtx = frontCanvas.getContext("2d");
+
+  const depthCanvas = document.createElement("canvas");
+  depthCanvas.width = width;
+  depthCanvas.height = height;
+  const depthCtx = depthCanvas.getContext("2d");
+
+  if (!frontCtx || !depthCtx) return null;
+
+  const frontImg = frontCtx.createImageData(width, height);
+  const depthImg = depthCtx.createImageData(width, height);
+
+  for (let i = 0; i < pixels.length; i += 4) {
+    const r = pixels[i];
+    const g = pixels[i + 1];
+    const b = pixels[i + 2];
+    const a = pixels[i + 3];
+
+    const dist = Math.sqrt((r - bgR) ** 2 + (g - bgG) ** 2 + (b - bgB) ** 2);
+
+    let alpha = 255;
+    if (dist < 24) {
+      alpha = 0;
+    } else if (dist < 62) {
+      alpha = Math.round(((dist - 24) / 38) * 255);
+    }
+    alpha = Math.round((alpha * a) / 255);
+
+    const isCrimson = r > g + 35 && r > b + 35;
+
+    if (isDark) {
+      if (isCrimson) {
+        frontImg.data[i] = Math.min(255, Math.round(r * 1.35));
+        frontImg.data[i + 1] = Math.min(255, Math.round(g * 1.4));
+        frontImg.data[i + 2] = Math.min(255, Math.round(b * 1.4));
+      } else {
+        frontImg.data[i] = Math.min(255, r + 34);
+        frontImg.data[i + 1] = Math.min(255, g + 30);
+        frontImg.data[i + 2] = Math.min(255, b + 32);
+      }
+    } else {
+      frontImg.data[i] = r;
+      frontImg.data[i + 1] = g;
+      frontImg.data[i + 2] = b;
+    }
+    frontImg.data[i + 3] = alpha;
+
+    // Extrusion depth slices tinted in metallic crimson/graphite
+    if (isCrimson) {
+      depthImg.data[i] = 165;
+      depthImg.data[i + 1] = 24;
+      depthImg.data[i + 2] = 38;
+    } else {
+      depthImg.data[i] = isDark ? 68 : 42;
+      depthImg.data[i + 1] = 36;
+      depthImg.data[i + 2] = isDark ? 40 : 38;
+    }
+    depthImg.data[i + 3] = alpha;
+  }
+
+  frontCtx.putImageData(frontImg, 0, 0);
+  depthCtx.putImageData(depthImg, 0, 0);
+
+  // Soft crimson rim glow silhouette canvas
+  const glowCanvas = document.createElement("canvas");
+  glowCanvas.width = width;
+  glowCanvas.height = height;
+  const glowCtx = glowCanvas.getContext("2d");
+  if (!glowCtx) return null;
+
+  glowCtx.save();
+  glowCtx.shadowColor = isDark ? "rgba(255, 83, 91, 0.75)" : "rgba(146, 19, 30, 0.35)";
+  glowCtx.shadowBlur = 28;
+  glowCtx.drawImage(frontCanvas, 0, 0);
+  glowCtx.restore();
+
+  const frontTexture = new THREE.CanvasTexture(frontCanvas);
+  frontTexture.colorSpace = THREE.SRGBColorSpace;
+  frontTexture.anisotropy = 4;
+
+  const depthTexture = new THREE.CanvasTexture(depthCanvas);
+  depthTexture.colorSpace = THREE.SRGBColorSpace;
+
+  const glowTexture = new THREE.CanvasTexture(glowCanvas);
+  glowTexture.colorSpace = THREE.SRGBColorSpace;
+
+  return {
+    frontTexture,
+    depthTexture,
+    glowTexture,
+    aspect: width / height,
+  };
+}
+
 function DigitEmblem({ pointer, isLight }: { pointer: React.MutableRefObject<PointerRef>; isLight: boolean }) {
-  const loop1Ref = useRef<THREE.Mesh>(null);
-  const loop2Ref = useRef<THREE.Mesh>(null);
-  const loop3Ref = useRef<THREE.Mesh>(null);
+  const groupRef = useRef<THREE.Group>(null);
+  const [builtLogo, setBuiltLogo] = useState<BuiltLogo | null>(null);
+  const spring = useRef({ rx: 0, ry: 0, vx: 0, vy: 0 });
 
-  const springs = useRef([
-    { rx: 0, ry: 0, vx: 0, vy: 0 },
-    { rx: 0, ry: 0, vx: 0, vy: 0 },
-    { rx: 0, ry: 0, vx: 0, vy: 0 },
-  ]);
+  useEffect(() => {
+    let cancelled = false;
+    const img = new Image();
+    img.src = siteConfig.logoUrl;
+    img.onload = () => {
+      if (cancelled) return;
+      const result = buildLogoTextures(img, isLight);
+      if (result) setBuiltLogo(result);
+    };
 
-  const geometries = useMemo(() => {
-    const c1 = new THREE.CatmullRomCurve3(
-      [
-        new THREE.Vector3(-2.6, -3.4, 0),
-        new THREE.Vector3(-2.6, 3.4, 0),
-        new THREE.Vector3(1.2, 3.4, 0.9),
-        new THREE.Vector3(3.6, 0, 0.4),
-        new THREE.Vector3(1.2, -3.4, -0.7),
-      ],
-      true
-    );
-    const c2 = new THREE.CatmullRomCurve3(
-      [
-        new THREE.Vector3(-1.5, -2.2, 0.35),
-        new THREE.Vector3(-1.5, 2.2, 0.35),
-        new THREE.Vector3(0.9, 2.2, -0.35),
-        new THREE.Vector3(2.3, 0, 0.25),
-        new THREE.Vector3(0.9, -2.2, 0.45),
-      ],
-      true
-    );
-    const c3 = new THREE.CatmullRomCurve3(
-      [
-        new THREE.Vector3(-0.6, -1.2, -0.3),
-        new THREE.Vector3(-0.6, 1.2, -0.3),
-        new THREE.Vector3(0.6, 1.1, 0.4),
-        new THREE.Vector3(1.3, 0, -0.1),
-        new THREE.Vector3(0.5, -1.1, -0.4),
-      ],
-      true
-    );
-    return [
-      new THREE.TubeGeometry(c1, 80, 0.38, 16, true),
-      new THREE.TubeGeometry(c2, 72, 0.26, 14, true),
-      new THREE.TubeGeometry(c3, 64, 0.16, 12, true),
-    ];
+    return () => {
+      cancelled = true;
+    };
+  }, [isLight]);
+
+  useEffect(() => {
+    return () => {
+      if (builtLogo) {
+        builtLogo.frontTexture.dispose();
+        builtLogo.depthTexture.dispose();
+        builtLogo.glowTexture.dispose();
+      }
+    };
+  }, [builtLogo]);
+
+  const slicePositions = useMemo(() => {
+    const sliceCount = 14;
+    const totalDepth = 0.36;
+    return Array.from({ length: sliceCount }, (_, idx) => -((idx + 1) / sliceCount) * totalDepth);
   }, []);
 
   useFrame((state, delta) => {
+    const group = groupRef.current;
+    if (!group) return;
     const dt = Math.min(delta, 0.05);
     const t = state.clock.elapsedTime;
-    const refs = [loop1Ref.current, loop2Ref.current, loop3Ref.current];
-    const stiffness = 120;
+
+    const targetY = THREE.MathUtils.clamp(pointer.current.x * 0.48, -0.5, 0.5);
+    const targetX = THREE.MathUtils.clamp(-pointer.current.y * 0.3, -0.35, 0.35);
+    const idleYaw = Math.sin(t * 0.6) * 0.24;
+    const idlePitch = Math.cos(t * 0.45) * 0.07;
+
+    const s = spring.current;
+    const stiffness = 110;
     const damping = 14;
-    const maxRot = 0.35;
+    const ax = (targetX + idlePitch - s.rx) * stiffness - s.vx * damping;
+    const ay = (targetY + idleYaw - s.ry) * stiffness - s.vy * damping;
+    s.vx += ax * dt;
+    s.vy += ay * dt;
+    s.rx += s.vx * dt;
+    s.ry += s.vy * dt;
 
-    refs.forEach((mesh, i) => {
-      if (!mesh) return;
-      const s = springs.current[i];
-      const mult = 1 - i * 0.18;
-      const targetY = THREE.MathUtils.clamp(pointer.current.x * 0.35 * mult, -maxRot, maxRot);
-      const targetX = THREE.MathUtils.clamp(-pointer.current.y * 0.35 * mult, -maxRot, maxRot);
-
-      const ax = (targetX - s.rx) * stiffness - s.vx * damping;
-      const ay = (targetY - s.ry) * stiffness - s.vy * damping;
-      s.vx += ax * dt;
-      s.vy += ay * dt;
-      s.rx += s.vx * dt;
-      s.ry += s.vy * dt;
-
-      mesh.rotation.x = s.rx + Math.sin(t * 0.4 + i) * 0.05;
-      mesh.rotation.y = s.ry + t * (0.08 + i * 0.03);
-      mesh.rotation.z = Math.cos(t * 0.35 + i) * 0.06;
-    });
+    group.rotation.x = s.rx;
+    group.rotation.y = s.ry;
+    group.position.y = Math.sin(t * 1.15) * 0.26;
+    const pulseScale = 1 + Math.sin(t * 1.4) * 0.02;
+    group.scale.set(pulseScale, pulseScale, 1);
   });
 
+  if (!builtLogo) return null;
+
+  const logoWidth = 7.6;
+  const logoHeight = logoWidth / builtLogo.aspect;
+
   return (
-    <group position={[1.4, 0, 0]}>
-      <mesh ref={loop1Ref} geometry={geometries[0]}>
-        <meshStandardMaterial
-          color={isLight ? "#8B0D1A" : "#8B0D1A"}
-          emissive={isLight ? "#3B060D" : "#4A0710"}
-          roughness={0.28}
-          metalness={0.65}
+    <group ref={groupRef} position={[2.1, 0, 0]}>
+      {/* Soft crimson rim glow backdrop layer */}
+      <mesh position={[0, 0, -0.4]}>
+        <planeGeometry args={[logoWidth, logoHeight]} />
+        <meshBasicMaterial
+          map={builtLogo.glowTexture}
+          transparent
+          opacity={isLight ? 0.45 : 0.85}
+          depthWrite={false}
+          side={THREE.DoubleSide}
         />
       </mesh>
-      <mesh ref={loop2Ref} geometry={geometries[1]}>
+
+      {/* Stacked 3D extrusion layers for true dimensional depth */}
+      {slicePositions.map((z, idx) => (
+        <mesh key={idx} position={[0, 0, z]}>
+          <planeGeometry args={[logoWidth, logoHeight]} />
+          <meshStandardMaterial
+            map={builtLogo.depthTexture}
+            transparent
+            alphaTest={0.15}
+            roughness={0.35}
+            metalness={0.65}
+            side={THREE.DoubleSide}
+          />
+        </mesh>
+      ))}
+
+      {/* Crisp front face of the actual DS logo */}
+      <mesh position={[0, 0, 0.02]}>
+        <planeGeometry args={[logoWidth, logoHeight]} />
         <meshStandardMaterial
-          color="#E63946"
-          emissive="#8B0D1A"
-          emissiveIntensity={0.8}
-          roughness={0.2}
-          metalness={0.5}
+          map={builtLogo.frontTexture}
+          transparent
+          alphaTest={0.1}
+          roughness={0.25}
+          metalness={0.35}
+          side={THREE.DoubleSide}
         />
       </mesh>
-      <mesh ref={loop3Ref} geometry={geometries[2]}>
+
+      {/* Clean back face so full 3D rotation looks finished from behind */}
+      <mesh position={[0, 0, -0.38]}>
+        <planeGeometry args={[logoWidth, logoHeight]} />
         <meshStandardMaterial
-          color={isLight ? "#1C1717" : "#F5F2ED"}
-          emissive="#E63946"
-          emissiveIntensity={0.55}
-          roughness={0.18}
-          metalness={0.75}
+          map={builtLogo.frontTexture}
+          transparent
+          alphaTest={0.1}
+          roughness={0.25}
+          metalness={0.35}
+          side={THREE.DoubleSide}
         />
       </mesh>
     </group>
@@ -274,13 +417,14 @@ export function Hero3DScene() {
       <div
         ref={containerRef}
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none flex items-center justify-end pr-8 md:pr-24 opacity-45"
+        className="absolute inset-0 pointer-events-none flex items-center justify-end pr-8 md:pr-24 opacity-25"
       >
-        <svg viewBox="0 0 320 320" className="w-72 h-72 md:w-[420px] md:h-[420px]">
-          <circle cx="160" cy="160" r="120" fill="none" stroke="#8B0D1A" strokeWidth="14" opacity="0.65" />
-          <circle cx="160" cy="160" r="82" fill="none" stroke="#E63946" strokeWidth="8" opacity="0.8" />
-          <circle cx="160" cy="160" r="40" fill="#8B0D1A" opacity="0.35" />
-        </svg>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={siteConfig.logoUrl}
+          alt=""
+          className="max-h-64 w-auto rounded-2xl object-contain"
+        />
       </div>
     );
   }

@@ -113,13 +113,20 @@ export function Header() {
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 flex items-center justify-between gap-4">
-          {/* Brand Wordmark */}
+          {/* Brand Wordmark & Official DS Logo */}
           <a
             href="/"
             onClick={(e) => handleNavClick(e, "/")}
-            className="flex items-center gap-2.5 group shrink-0"
+            className="flex items-center gap-3 group shrink-0"
           >
-            <span className="w-2.5 h-2.5 rounded-full bg-accent-bright shadow-[0_0_12px_#E63946] group-hover:scale-125 transition-transform" />
+            <span className="flex h-8 w-10 sm:h-9 sm:w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#faf8f5] p-1 ring-1 ring-border transition-all group-hover:ring-accent-bright group-hover:shadow-[0_0_16px_rgba(230,57,70,0.35)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={siteConfig.logoUrl}
+                alt="Digit Studio official DS logo"
+                className="h-full w-full object-contain"
+              />
+            </span>
             <span className="font-mono font-bold text-xs sm:text-sm tracking-[0.22em] text-text uppercase">
               {siteConfig.brand}
             </span>

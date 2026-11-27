@@ -9,6 +9,7 @@ export interface ServiceItem {
   howItWorks: string[];
   tools: string[];
   relatedProjectSlug: string;
+  image: string;
   tone: "crimson" | "obsidian" | "offwhite";
   faq: { q: string; a: string }[];
 }
@@ -37,6 +38,7 @@ export const servicesData: ServiceItem[] = [
     ],
     tools: ["Figma", "Illustrator", "Photoshop"],
     relatedProjectSlug: "kinetic-luxury",
+    image: "/images/service_branding_1795740587482.jpg",
     tone: "crimson",
     faq: [
       {
@@ -72,6 +74,7 @@ export const servicesData: ServiceItem[] = [
     ],
     tools: ["Next.js", "React", "Webflow", "WordPress", "Wix", "Squarespace", "Figma"],
     relatedProjectSlug: "aura-fintech",
+    image: "/images/service_web_dev_1795740589347.jpg",
     tone: "offwhite",
     faq: [
       {
@@ -106,6 +109,7 @@ export const servicesData: ServiceItem[] = [
     ],
     tools: ["Seedance", "Higgsfield", "CapCut", "Figma"],
     relatedProjectSlug: "kinetic-luxury",
+    image: "/images/service_ai_video_1795740588502.jpg",
     tone: "crimson",
     faq: [
       {
@@ -135,6 +139,7 @@ export const servicesData: ServiceItem[] = [
     ],
     tools: ["Mailchimp", "Klaviyo", "HubSpot", "Photoshop", "CapCut"],
     relatedProjectSlug: "verve-apparel",
+    image: "/images/service_social_marketing_1795740588484.jpg",
     tone: "obsidian",
     faq: [
       {
@@ -163,6 +168,7 @@ export const servicesData: ServiceItem[] = [
     ],
     tools: ["CapCut", "Photoshop", "Illustrator", "Figma"],
     relatedProjectSlug: "verve-apparel",
+    image: "/images/service_content_creation_1795740589936.jpg",
     tone: "offwhite",
     faq: [
       {
@@ -190,6 +196,7 @@ export const servicesData: ServiceItem[] = [
     ],
     tools: ["Next.js", "React", "Figma", "Seedance", "Higgsfield"],
     relatedProjectSlug: "neo-archive",
+    image: "/images/service_custom_rd_1795740589157.jpg",
     tone: "crimson",
     faq: [
       {

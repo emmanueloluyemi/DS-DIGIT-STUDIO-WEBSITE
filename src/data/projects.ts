@@ -40,7 +40,7 @@ export const projectsData: ProjectItem[] = [
     isConcept: true,
     isNda: false,
     tone: "crimson",
-    posterImage: null,
+    posterImage: "/images/case_kinetic_luxury_1795740589563.jpg",
     video: null,
     deliverables: [
       "AI Video Direction",
@@ -72,7 +72,7 @@ export const projectsData: ProjectItem[] = [
     isConcept: false,
     isNda: true,
     tone: "offwhite",
-    posterImage: null,
+    posterImage: "/images/case_aura_fintech_1795740590043.jpg",
     video: null,
     deliverables: [
       "Next.js App Router Architecture",
@@ -103,7 +103,7 @@ export const projectsData: ProjectItem[] = [
     isConcept: true,
     isNda: false,
     tone: "black",
-    posterImage: null,
+    posterImage: "/images/case_neo_archive_1795740590110.jpg",
     video: null,
     deliverables: [
       "Three.js / WebGL Scene",
@@ -134,7 +134,7 @@ export const projectsData: ProjectItem[] = [
     isConcept: true,
     isNda: false,
     tone: "deep-crimson",
-    posterImage: null,
+    posterImage: "/images/service_branding_1795740587482.jpg",
     video: null,
     deliverables: [
       "Visual Identity",
@@ -166,7 +166,7 @@ export const projectsData: ProjectItem[] = [
     isConcept: false,
     isNda: true,
     tone: "warm-grey",
-    posterImage: null,
+    posterImage: "/images/service_web_dev_1795740589347.jpg",
     video: null,
     deliverables: [
       "Design Token System",

@@ -1,6 +1,7 @@
 export const siteConfig = {
   brand: "DIGIT STUDIO",
   brandName: "Digit Studio",
+  logoUrl: "/assets/aistudio/image_4670b5af.png",
   founder: "Emmanuel Oluyemi",
   role: "Founder & Creative Technologist",
   positioning:

@@ -72,8 +72,15 @@ export function Footer() {
         {/* Top Row: Wordmark, Navigation, Direct Contact, Location */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-border">
           <div className="md:col-span-5 flex flex-col gap-4">
-            <div className="flex items-center gap-2.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-accent-bright" />
+            <div className="flex items-center gap-3">
+              <span className="flex h-9 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#faf8f5] p-1 ring-1 ring-border">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={siteConfig.logoUrl}
+                  alt="Digit Studio official DS logo"
+                  className="h-full w-full object-contain"
+                />
+              </span>
               <span className="font-mono font-bold text-sm tracking-[0.22em] text-text uppercase">
                 {siteConfig.brand}
               </span>

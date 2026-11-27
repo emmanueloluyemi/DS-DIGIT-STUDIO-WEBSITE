@@ -114,7 +114,13 @@ export default async function ServiceDetailPage({
           className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center p-6 sm:p-8 rounded-2xl bg-surface border border-border hover:border-accent-bright transition-colors group"
         >
           <div className="lg:col-span-6 aspect-[16/10] rounded-xl overflow-hidden">
-            <ProceduralArt tone={related.tone} title={related.title} subtitle={related.year} />
+            <ProceduralArt
+              tone={related.tone}
+              title={related.title}
+              subtitle={related.year}
+              imageUrl={related.posterImage}
+              videoUrl={related.video}
+            />
           </div>
           <div className="lg:col-span-6 flex flex-col gap-4">
             <span className="font-mono text-xs text-text-muted uppercase">

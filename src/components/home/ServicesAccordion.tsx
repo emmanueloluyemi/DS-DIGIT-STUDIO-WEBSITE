@@ -178,6 +178,7 @@ export function ServicesAccordion() {
                           tone={service.tone}
                           title={service.title}
                           subtitle={service.number}
+                          imageUrl={service.image}
                         />
                       </div>
                     </div>
@@ -200,6 +201,7 @@ export function ServicesAccordion() {
             tone={previewService.tone}
             title={previewService.title}
             subtitle={previewService.number}
+            imageUrl={previewService.image}
             className="transition-opacity duration-250"
           />
         </div>
